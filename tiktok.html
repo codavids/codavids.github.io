@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TikTok Integration — Codavids</title>
+  <meta name="description" content="How Codavids uses TikTok's official Login Kit and Content Posting API (Direct Post and Upload as Draft) to publish short-form video only with explicit account owner approval.">
+  <meta name="theme-color" content="#0f1822">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Codavids — home">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <rect width="64" height="64" rx="14" fill="#0f1822"/>
+          <path d="M44.5 22.2A16 16 0 1 0 44.5 41.8" fill="none" stroke="#f7f4ec" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="45" cy="32" r="5" fill="#e4502a"/>
+        </svg>
+        <span>Codavids</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle-icon" aria-hidden="true"></span>
+        <span>Menu</span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="index.html#services">Services</a></li>
+          <li><a href="index.html#industries">Industries</a></li>
+          <li><a href="tiktok.html" aria-current="page">TikTok Integration</a></li>
+          <li><a class="nav-cta" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="wrap">
+        <p class="eyebrow">For TikTok reviewers &amp; account owners</p>
+        <h1 id="page-title">TikTok Integration</h1>
+        <p class="lede">
+          Codavids builds and operates an internal content publishing platform where our team and our
+          clients prepare, review and publish short-form video on the TikTok accounts they own &mdash;
+          using TikTok&rsquo;s official APIs, and only with explicit approval from the account owner.
+        </p>
+        <div class="meta-row">
+          <span class="pill"><b>Login Kit</b> OAuth 2.0</span>
+          <span class="pill"><b>Direct Post</b> Content Posting API</span>
+          <span class="pill"><b>Upload as Draft</b> Content Posting API</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Who we are -->
+    <section class="section" id="who-we-are" aria-labelledby="who-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Who we are</p>
+          <h2 id="who-title">A Colombia-based content operations company.</h2>
+          <p>
+            Codavids provides Campaign Management, Creative Management, Audience Management and Account
+            Management for brands in Technology, Travel, Services, eCommerce, Automotive and
+            Entertainment. We are building our content publishing platform for our own accounts and a
+            small number of pilot client accounts in LATAM.
+          </p>
+        </div>
+
+        <div class="card-grid cols-4">
+          <article class="card">
+            <span class="num">Company</span>
+            <h3>Codavids</h3>
+            <p>Marketing and content operations, based in Colombia and serving LATAM.</p>
+          </article>
+          <article class="card">
+            <span class="num">Services</span>
+            <h3>Four disciplines</h3>
+            <p>Campaign Management, Creative Management, Audience Management and Accounts.</p>
+          </article>
+          <article class="card">
+            <span class="num">Verticals</span>
+            <h3>Six industries</h3>
+            <p>Technology, Travel, Service, eCommerce, Automotive and Entertainment.</p>
+          </article>
+          <article class="card">
+            <span class="num">Integration</span>
+            <h3>Official APIs only</h3>
+            <p>TikTok Login Kit and the Content Posting API, with no scraping or unofficial automation.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- What we integrate -->
+    <section class="section section-alt" id="what-we-integrate" aria-labelledby="integrate-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">What we integrate</p>
+          <h2 id="integrate-title">Two official TikTok surfaces, three clear actions.</h2>
+          <p>
+            Our platform connects to TikTok only through Login Kit and the Content Posting API. Each
+            action maps to the minimal scope it needs, and every publication passes through a human
+            approval step first.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature">
+            <span class="tag">Login Kit · OAuth 2.0</span>
+            <h3>Connect an account</h3>
+            <p>
+              Account owners voluntarily connect their own TikTok account through TikTok&rsquo;s OAuth
+              2.0 flow. Codavids never asks for a TikTok password and never connects an account on
+              someone&rsquo;s behalf.
+            </p>
+            <ul>
+              <li>Scopes requested only for the actions the user chooses</li>
+              <li>Access can be revoked at any time</li>
+              <li>Tokens are deleted when access is revoked or the account is disconnected</li>
+            </ul>
+          </article>
+
+          <article class="feature">
+            <span class="tag">Content Posting API · Direct Post</span>
+            <h3>Publish after explicit approval</h3>
+            <p>
+              Direct Post publishes an approved video to the connected account. Before anything is sent
+              to TikTok, the platform queries creator information and shows the user exactly what will
+              be posted.
+            </p>
+            <ul>
+              <li>Target account, privacy levels and interaction settings shown up front</li>
+              <li>The user selects the privacy level and confirms caption, cover and settings</li>
+              <li>Upload is initialized and sent in chunks, with status tracked to completion</li>
+            </ul>
+          </article>
+
+          <article class="feature">
+            <span class="tag">Content Posting API · Upload as Draft</span>
+            <h3>Send to the TikTok inbox</h3>
+            <p>
+              When the account owner prefers to finish inside TikTok, we upload the video as a draft to
+              the account&rsquo;s inbox. The owner completes the post in the TikTok app.
+            </p>
+            <ul>
+              <li>No direct publication from our platform in this mode</li>
+              <li>Caption, cover, privacy and final edits are completed by the user in TikTok</li>
+              <li>Useful for teams that review final details on-device</li>
+            </ul>
+          </article>
+
+          <article class="feature">
+            <span class="tag">Data handling</span>
+            <h3>Minimum data, kept secure</h3>
+            <p>
+              We store only what is required to perform the actions the account owner requested, and
+              nothing else &mdash; no scraping, no resale, no advertising profiles.
+            </p>
+            <ul>
+              <li>OAuth tokens, <code>open_id</code> and basic display information</li>
+              <li>Video files, captions and metadata submitted for publishing</li>
+              <li>Operational logs needed to run and troubleshoot the service</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Login Kit -->
+    <section class="section" id="login-kit" aria-labelledby="login-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Login Kit · OAuth 2.0</p>
+          <h2 id="login-title">The account owner stays in control.</h2>
+          <p>
+            Connecting an account is always initiated voluntarily by the account owner inside TikTok&rsquo;s
+            authorization screen. The screen shows the exact scopes being requested, and the user can
+            decline. Access can be revoked at any time from TikTok&rsquo;s settings or by disconnecting the
+            account in our platform.
+          </p>
+        </div>
+
+        <div class="card-grid cols-2">
+          <article class="card">
+            <span class="num">Scopes</span>
+            <h3>Only what the chosen action needs</h3>
+            <table class="scope-table">
+              <thead>
+                <tr>
+                  <th scope="col">Scope</th>
+                  <th scope="col">Used for</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>user.info.basic</code></td>
+                  <td>Displaying the connected TikTok account so the user can confirm they are publishing to the right profile.</td>
+                </tr>
+                <tr>
+                  <td><code>video.publish</code></td>
+                  <td>Direct Post: publishing an approved video to the connected account after explicit confirmation.</td>
+                </tr>
+                <tr>
+                  <td><code>video.upload</code></td>
+                  <td>Upload as Draft: sending a video to the account&rsquo;s TikTok inbox so the owner can finish the post in the app.</td>
+                </tr>
+              </tbody>
+            </table>
+          </article>
+
+          <article class="card">
+            <span class="num">Revocation</span>
+            <h3>Leaving is as easy as connecting</h3>
+            <p>
+              Account owners can revoke Codavids&rsquo; access from their TikTok account settings at any
+              time, or disconnect the account from our platform. When access is revoked or an account is
+              disconnected, our stored tokens for that account are deleted and no further actions can be
+              performed on its behalf.
+            </p>
+            <ul>
+              <li>No access is requested or held without the owner&rsquo;s authorization</li>
+              <li>Each token is used only on behalf of the authorizing user</li>
+              <li>Reconnecting requires a new OAuth authorization by the owner</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Direct Post -->
+    <section class="section section-alt" id="direct-post" aria-labelledby="direct-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Content Posting API · Direct Post</p>
+          <h2 id="direct-title">Five steps from draft to published — with approval in the middle.</h2>
+          <p>
+            Direct Post is only available for users who have connected an account and granted the
+            <code>video.publish</code> scope. The flow below is the same for every video we publish.
+          </p>
+        </div>
+
+        <div class="card-grid cols-2">
+          <article class="card">
+            <ol class="flow">
+              <li>
+                <div>
+                  <h3>Query Creator Info first</h3>
+                  <p>Before presenting any publishing options, our platform calls TikTok&rsquo;s Query Creator Info endpoint for the connected account.</p>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <h3>Show account, privacy and interaction settings</h3>
+                  <p>The user sees the target account, the privacy levels currently available for that account, and the interaction settings returned by TikTok (such as comments, duet and stitch).</p>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <h3>Explicit consent on the exact post</h3>
+                  <p>The user chooses the privacy level, and reviews and confirms the caption, cover frame and other settings. Nothing is submitted until the user explicitly approves that exact configuration.</p>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <h3>Initialize and chunked upload</h3>
+                  <p>Once approved, our platform initializes the Direct Post request and uploads the video in chunks using the upload URL returned by TikTok.</p>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <h3>Status tracking</h3>
+                  <p>We poll the publish status endpoint until TikTok reports the final result, and surface that status to the user so failures are visible and never silently retried as new posts.</p>
+                </div>
+              </li>
+            </ol>
+          </article>
+
+          <div>
+            <article class="card">
+              <span class="num">Our commitment</span>
+              <h3>Never published without explicit approval.</h3>
+              <p>
+                The privacy level is always chosen by the account owner in our interface based on the
+                options TikTok returns. Codavids does not default to, override or preselect a
+                user&rsquo;s privacy choice, and does not auto-publish scheduled or unreviewed content.
+              </p>
+            </article>
+            <div class="callout" style="margin-top: 18px;">
+              <div>
+                <strong>What we request from TikTok:</strong> we request the Content Posting API audit
+                before publishing content with the privacy level chosen by the user, and we operate
+                strictly within TikTok&rsquo;s rate limits and platform requirements.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Upload as draft -->
+    <section class="section" id="upload-as-draft" aria-labelledby="draft-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Content Posting API · Upload as Draft</p>
+          <h2 id="draft-title">Send the video to the TikTok inbox. The owner finishes in the app.</h2>
+          <p>
+            Upload as Draft is for account owners who want to make the final call on-device. Our
+            platform delivers the video file to the account&rsquo;s TikTok inbox; it does not publish the
+            post.
+          </p>
+        </div>
+
+        <div class="card-grid cols-2">
+          <article class="card">
+            <ol class="flow">
+              <li>
+                <div>
+                  <h3>Choose Upload as Draft</h3>
+                  <p>The user selects the draft option for the video they want to hand over to TikTok.</p>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <h3>Upload to the account&rsquo;s inbox</h3>
+                  <p>Using the <code>video.upload</code> scope, our platform sends the video to the connected account&rsquo;s TikTok inbox as a draft.</p>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <h3>Complete the post inside TikTok</h3>
+                  <p>The account owner opens TikTok, adds or adjusts the caption, cover, privacy and any edits, and publishes the post themselves in the app.</p>
+                </div>
+              </li>
+            </ol>
+          </article>
+
+          <article class="card">
+            <span class="num">Why this mode exists</span>
+            <h3>Great for final touches on-device.</h3>
+            <p>
+              Some creators and brand teams prefer to review the final cut in the TikTok editor before
+              it goes live. Upload as Draft gives them that control while still letting Codavids handle
+              planning, production and delivery of the video.
+            </p>
+            <ul>
+              <li>The post is not published until the owner publishes it in TikTok</li>
+              <li>The draft remains in the owner&rsquo;s TikTok account and can be edited or discarded there</li>
+              <li>Works alongside Direct Post, chosen per video by the account owner</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Data handling & compliance -->
+    <section class="section on-dark" id="compliance" aria-labelledby="compliance-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Data handling &amp; compliance</p>
+          <h2 id="compliance-title">Strict rules, applied to every account.</h2>
+          <p>
+            Our integration is built around TikTok&rsquo;s Developer Terms of Service, Content Sharing
+            Guidelines and Content Posting API requirements. These are the rules our team works by.
+          </p>
+        </div>
+
+        <ul class="compliance-grid">
+          <li class="compliance-item">
+            <span class="check" aria-hidden="true">✓</span>
+            <div>
+              <strong>No scraping</strong>
+              <span>We do not scrape TikTok or collect data from it outside TikTok&rsquo;s official APIs.</span>
+            </div>
+          </li>
+          <li class="compliance-item">
+            <span class="check" aria-hidden="true">✓</span>
+            <div>
+              <strong>Official APIs only</strong>
+              <span>No unofficial APIs, bots, scripts or automation are used to interact with TikTok.</span>
+            </div>
+          </li>
+          <li class="compliance-item">
+            <span class="check" aria-hidden="true">✓</span>
+            <div>
+              <strong>Real accounts only</strong>
+              <span>We do not create fake accounts, buy engagement or operate inauthentic profiles.</span>
+            </div>
+          </li>
+          <li class="compliance-item">
+            <span class="check" aria-hidden="true">✓</span>
+            <div>
+              <strong>Explicit approval first</strong>
+              <span>We never post without the account owner explicitly approving the exact post and privacy level.</span>
+            </div>
+          </li>
+          <li class="compliance-item">
+            <span class="check" aria-hidden="true">✓</span>
+            <div>
+              <strong>No selling or sharing TikTok data</strong>
+              <span>We do not sell, rent or share TikTok data with third parties for their own purposes.</span>
+            </div>
+          </li>
+          <li class="compliance-item">
+            <span class="check" aria-hidden="true">✓</span>
+            <div>
+              <strong>Tokens stored securely</strong>
+              <span>OAuth tokens are stored securely on our servers, used only on behalf of the authorizing user, and deleted when access is revoked or the account is disconnected.</span>
+            </div>
+          </li>
+          <li class="compliance-item">
+            <span class="check" aria-hidden="true">✓</span>
+            <div>
+              <strong>Only the metadata we need</strong>
+              <span>We store the OAuth tokens, <code>open_id</code>, basic display information and the video, caption and metadata required to perform the requested actions.</span>
+            </div>
+          </li>
+          <li class="compliance-item">
+            <span class="check" aria-hidden="true">✓</span>
+            <div>
+              <strong>Rate limits respected</strong>
+              <span>Our initial volume is low &mdash; our own accounts and a small number of pilot client accounts in LATAM &mdash; and stays within TikTok&rsquo;s rate limits.</span>
+            </div>
+          </li>
+          <li class="compliance-item">
+            <span class="check" aria-hidden="true">✓</span>
+            <div>
+              <strong>TikTok Developer Terms</strong>
+              <span>We comply with the TikTok Developer Terms of Service and the policies that apply to approved developers.</span>
+            </div>
+          </li>
+          <li class="compliance-item">
+            <span class="check" aria-hidden="true">✓</span>
+            <div>
+              <strong>Content Sharing Guidelines</strong>
+              <span>We comply with TikTok&rsquo;s Content Sharing Guidelines and require our team and clients to publish only lawful, authorized content.</span>
+            </div>
+          </li>
+          <li class="compliance-item">
+            <span class="check" aria-hidden="true">✓</span>
+            <div>
+              <strong>Content Posting API requirements</strong>
+              <span>We follow the Content Posting API requirements, request the audit before publishing content with the user-chosen privacy level, and keep our integration current with TikTok&rsquo;s documented changes.</span>
+            </div>
+          </li>
+          <li class="compliance-item">
+            <span class="check" aria-hidden="true">✓</span>
+            <div>
+              <strong>Full transparency</strong>
+              <span>Our <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms of Service</a> describe how we handle data and what we commit to.</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section contact-band" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact-grid">
+        <div>
+          <p class="eyebrow">Questions about the integration?</p>
+          <h2 id="contact-title">Talk to the team behind the platform.</h2>
+          <p>
+            If you are a TikTok reviewer, a brand team or an account owner with questions about how our
+            integration works, data handling or access revocation, email us and we will respond
+            promptly.
+          </p>
+          <div class="btn-row">
+            <a class="btn btn-dark" href="mailto:contact@codavids.com">Email Codavids <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn-outline" href="privacy.html">Privacy Policy</a>
+          </div>
+        </div>
+
+        <aside class="contact-card" aria-label="Contact details">
+          <p class="label">Email</p>
+          <a class="email" href="mailto:contact@codavids.com">contact@codavids.com</a>
+          <hr>
+          <ul>
+            <li><strong>Company:</strong> Codavids</li>
+            <li><strong>Location:</strong> Colombia, serving LATAM</li>
+            <li><strong>Integration:</strong> TikTok Login Kit and Content Posting API (Direct Post and Upload as Draft)</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="Codavids — home">
+            <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <rect width="64" height="64" rx="14" fill="#f7f4ec"/>
+              <path d="M44.5 22.2A16 16 0 1 0 44.5 41.8" fill="none" stroke="#0f1822" stroke-width="7" stroke-linecap="round"/>
+              <circle cx="45" cy="32" r="5" fill="#e4502a"/>
+            </svg>
+            <span>Codavids</span>
+          </a>
+          <p>Colombia-based marketing and content operations for brands across LATAM. Plan, produce, review, publish, measure.</p>
+        </div>
+
+        <nav class="footer-col" aria-label="Explore">
+          <h2>Explore</h2>
+          <ul>
+            <li><a href="index.html#services">Services</a></li>
+            <li><a href="index.html#industries">Industries</a></li>
+            <li><a href="index.html#how-we-work">How we work</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-col" aria-label="Company">
+          <h2>Company</h2>
+          <ul>
+            <li><a href="tiktok.html">TikTok Integration</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+            <li><a href="mailto:contact@codavids.com">contact@codavids.com</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Codavids. All rights reserved.</span>
+        <span>Colombia · Serving LATAM</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
