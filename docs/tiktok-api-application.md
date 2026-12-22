@@ -5,7 +5,7 @@ Use the texts below when completing the TikTok Developer application form. Copy 
 Before submitting:
 
 - Replace the placeholder website/contact references with the real public URL once hosting is live (see [README](../README.md)).
-- Confirm the contact email `contact@codavids.com` is real and monitored (currently a placeholder).
+- Contact channel is GitHub: profile https://github.com/codavids and issues https://github.com/codavids/codavids.github.io/issues (no personal email is published).
 - Do not invent client names, metrics, awards or team members.
 
 ---
@@ -50,7 +50,7 @@ We do not scrape TikTok or use unofficial APIs, create fake accounts, or post wi
 | Form field | Value to enter |
 | --- | --- |
 | Company Name | Codavids |
-| Company Website | Final public URL (pending — use the deployed site URL; see README for deployment) |
+| Company Website | https://codavids.github.io/ |
 | Primary Developer Location | Colombia |
 | Services (4) | Campaign Management, Creative Management, Audience Management, Accounts |
 | Verticals (6) | Technology, Travel, Service, eCommerce, Automotive, Entertainment |
@@ -72,9 +72,9 @@ Replace this line only with real mutual client names if David actually has them 
 
 ## 4. Before clicking submit
 
-- [ ] Site is deployed at a public HTTPS URL and all pages load (Home, TikTok Integration, Privacy Policy, Terms of Service).
-- [ ] `contact@codavids.com` (or the real email) is live and monitored.
+- [x] Site is live at https://codavids.github.io/ and all pages load (Home, TikTok Integration, Privacy Policy, Terms of Service).
+- [x] Contact channel is GitHub (profile/issues) and is published on every page.
 - [ ] Privacy Policy and Terms of Service are publicly reachable from the footer on every page.
-- [ ] TikTok Developer Portal has the same website URL as the deployed site.
+- [ ] In the TikTok Developer Portal enter Company Website https://codavids.github.io/.
 - [ ] Scopes in the portal match the site: `user.info.basic`, `video.publish`, `video.upload`.
 - [ ] No placeholder text or fake names remain in the submitted answers.

@@ -43,37 +43,20 @@ Any static server works, for example `npx serve .` if Node is available. Opening
 
 ---
 
-## What to replace before deploying
+## Contact channel and pending items
 
-### 1. Contact email (REQUIRED before submitting the TikTok application)
+The site does not publish a personal email address. All contact points use the company GitHub presence:
 
-`contact@codavids.com` is a **placeholder**. Replace every occurrence with David's real, monitored email address. Search the repo for `contact@codavids.com` and replace both the `mailto:` href and the visible text.
+- Contact buttons: `https://github.com/codavids/codavids.github.io/issues`
+- Contact cards and footer links: `https://github.com/codavids`
 
-Current occurrences (18 total, line numbers at the time of writing):
+GitHub noreply addresses (`@users.noreply.github.com`) do not receive mail, so they are not used as a contact address. If Codavids later gets a dedicated, monitored company mailbox (for example a domain mailbox or an alias), replace the GitHub links in the four HTML pages, `README.md` and `docs/tiktok-api-application.md`.
 
-| File | Lines |
-| --- | --- |
-| `index.html` | 300, 307, 350 |
-| `tiktok.html` | 474, 481, 524 |
-| `privacy.html` | 311, 316, 332, 339, 382 |
-| `terms.html` | 253, 257, 273, 280, 323 |
-| `docs/tiktok-api-application.md` | 8, 76 |
+Other notes:
 
-A quick way to find them all:
-
-```sh
-grep -rn "contact@codavids.com" --include="*.html" --include="*.md" .
-```
-
-(On PowerShell: `Select-String -Path *.html,docs/*.md -Pattern "contact@codavids.com"`.)
-
-Do **not** invent a domain mailbox you don't control — the email must actually receive mail when TikTok reviewers write to it.
-
-### 2. Other placeholders / pending items
-
-- **Public website URL:** not decided. Keep links relative and do not add canonical URLs until the domain is final. Once the site is live, add the final URL to the TikTok Developer Portal and to `docs/tiktok-api-application.md`.
+- **Public website URL:** live at <https://codavids.github.io/> (GitHub Pages from `codavids/codavids.github.io`, `main` branch root). Keep links relative.
 - **Address / phone / social profiles:** intentionally omitted (no facts provided). Do not add fake ones.
-- **Copyright year:** `© 2026 Codavids` is static in every page footer (per requirement). Update by search/replace in future years.
+- **Copyright year:** `© 2026 Codavids` is static in every page footer. Update by search/replace in future years.
 - **Client names:** none are mentioned anywhere; keep it that way unless real, consented mutual clients exist (see `docs/tiktok-api-application.md`).
 
 ---
@@ -131,8 +114,8 @@ Alternatively, with the Netlify CLI: `netlify deploy --prod --dir .` from the re
 
 Use this before submitting to TikTok and after any site change:
 
-- [ ] `contact@codavids.com` replaced with a real, monitored email in all 4 HTML pages and the docs file.
-- [ ] Site deployed over HTTPS at the final public URL; `index.html`, `tiktok.html`, `privacy.html`, `terms.html` all return HTTP 200.
+- [x] Contact channel is GitHub (profile and issues) on all four HTML pages; no personal email is published.
+- [x] Site deployed over HTTPS at https://codavids.github.io/; `index.html`, `tiktok.html`, `privacy.html`, `terms.html` all return HTTP 200.
 - [ ] Footer on every page links to Privacy Policy, Terms of Service and TikTok Integration, and those links work.
 - [ ] TikTok Integration page shows: who Codavids is, Login Kit + the three scopes, Direct Post (Query Creator Info → account/privacy/settings display → explicit consent → initialize + chunked upload → status tracking), Upload as Draft, and data-handling/compliance commitments.
 - [ ] Privacy Policy effective date and Terms effective date both read **December 22, 2026**; Terms state Colombia governing law.
@@ -141,4 +124,4 @@ Use this before submitting to TikTok and after any site change:
 - [ ] Mobile nav opens/closes on a phone-width viewport (360–400px) and links navigate correctly; layout holds on desktop.
 - [ ] Company Website in the TikTok Developer Portal matches the live URL.
 - [ ] `docs/tiktok-api-application.md` long description is copied verbatim; "Top 5 mutual clients" is not fabricated.
-- [ ] Contact email in the TikTok Developer account matches the published site email.
+- [ ] TikTok Developer account contact details are monitored and consistent with the GitHub contact channel published on the site.
